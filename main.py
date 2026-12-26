@@ -51,7 +51,7 @@ load_dotenv()
 # ==========================================
 # 1. SETUP & CONFIGURATION
 # ==========================================
-st.set_page_config(page_title="RBI Compliance & Risk Analysis RAG Model", layout="wide", page_icon="🏦")
+st.set_page_config(page_title="RBI Compliance Assistant", layout="wide", page_icon="🏦")
 
 
 
@@ -247,7 +247,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("RBI Compliance & Risk Analysis RAG Model")
+st.title("RBI Compliance Assistant")
 st.markdown("<p style='color: #64748b; font-weight: 400; font-size: 1.15rem; margin-top: -15px;'>Empowered by Groq Llama-3.3-70B • LlamaParse API</p>", unsafe_allow_html=True)
 st.divider()
 
@@ -323,7 +323,7 @@ if prompt := st.chat_input("Ask a regulatory compliance query..."):
             st.error("Index not found. Please upload documents and click 'Extract & Index' first.")
             st.stop()
             
-        # Basic Conversational Interceptor for Non-RAG Queries
+        # Basic Conversational Interceptor for General Chat
         friendly_greetings = ["hi", "hello", "hey", "help", "who are you?", "what can you do?", "hi there", "sup"]
         if prompt.strip().lower() in friendly_greetings:
             st.success("👋 **Hello!** I am your focused **RBI Compliance & Risk AI**.\n\nI don't engage in generic small talk because my brain is 100% locked strictly to retrieving and comparing Reserve Bank of India documents! Please ask me a specific regulatory question, such as: *'How did the prepaid card guidelines change between 2017 and 2026?'*")
@@ -332,7 +332,7 @@ if prompt := st.chat_input("Ask a regulatory compliance query..."):
         with st.spinner("Analyzing..."):
             response = engine.query(prompt)
             
-            # Handle strict RAG Empty Responses gracefully
+            # Handle Empty Responses gracefully
             if not response.response or str(response.response).strip() == "Empty Response":
                 st.warning("⚠️ **No Regulatory Context Found.** The underlying AI searched the ChromaDB vectors but could not find any explicit RBI mandates matching your query. Try rephrasing with specific banking terms!")
                 st.stop()
