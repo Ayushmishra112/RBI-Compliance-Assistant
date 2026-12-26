@@ -1,6 +1,6 @@
-# RBI Compliance and Risk Analysis RAG Model
+# RBI Compliance Assistant
 
-A Retrieval-Augmented Generation (RAG) system that compares Reserve Bank of India (RBI) circulars. The included documents are from 2017, 2024, 2025 and 2026. The application provides comparative regulatory insights, compliance gap identification, and actionable product recommendations for fintech operators.
+An AI assistant that compares Reserve Bank of India (RBI) circulars. The included documents are from 2017, 2024, 2025 and 2026. The application provides comparative regulatory insights, compliance gap identification, and actionable product recommendations for fintech operators.
 
 ## Architecture and Tech Stack
 
